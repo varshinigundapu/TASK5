@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexStore - Shop Smart</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <nav class="nav">
+        <div class="logo">Apex<span>Store</span></div>
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Search products..." onkeyup="searchProducts()">
+          <i class="fas fa-search"></i>
+        </div>
+        <div class="nav-links">
+          <a href="#" onclick="showSection('home')">Home</a>
+          <a href="#" onclick="showSection('shop')">Shop</a>
+          <a href="#" onclick="showSection('about')">About</a>
+          <a href="#" id="cartIcon" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cartCount" class="cart-count">0</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container">
+      <h1>Discover Premium Products</h1>
+      <p>Quality meets style. Shop the latest collection now.</p>
+      <button onclick="showSection('shop')" class="cta-btn">Shop Now</button>
+    </div>
+  </section>
+
+  <!-- Shop Section -->
+  <section id="shop" class="shop-section">
+    <div class="container">
+      <h2>Our Products</h2>
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterCategory('all')">All</button>
+        <button class="filter-btn" onclick="filterCategory('electronics')">Electronics</button>
+        <button class="filter-btn" onclick="filterCategory('fashion')">Fashion</button>
+        <button class="filter-btn" onclick="filterCategory('home')">Home</button>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <h2>About ApexStore</h2>
+      <p>We are a modern e-commerce platform built with HTML, CSS & JavaScript. This capstone project demonstrates clean code, responsive design, and interactive features.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 ApexPlanet Software Pvt Ltd. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="modal">
+    <div class="modal-content">
+      <h2>Your Cart</h2>
+      <div id="cartItems"></div>
+      <div class="total">Total: $<span id="cartTotal">0</span></div>
+      <button onclick="checkout()" class="cta-btn">Proceed to Checkout</button>
+      <button onclick="toggleCart()" class="close-btn">Close</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
